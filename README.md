@@ -48,3 +48,80 @@ Bug algorithms are sensor-based motion planning algorithms that enable a mobile 
 | Leave Point | Based on goal direction | Closest boundary point to goal |
 | Path Finding | Not guaranteed | Guaranteed under theoretical assumptions |
 | Shortest Path | Not guaranteed | Not guaranteed |
+
+## Installation & Usage
+
+### Prerequisites
+
+- Ubuntu 20.04
+- ROS Noetic
+- Gazebo
+- Python 3
+- Catkin
+- Xacro
+- ROS navigation and sensor message packages
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Saleha-Daraan/Mobile-Robot-Navigation.git
+cd Mobile-Robot-Navigation
+```
+
+### 2. Build the Workspace
+
+```bash
+source /opt/ros/noetic/setup.bash
+chmod +x src/bug_robot_algorithms/scripts/*.py
+catkin_make
+source devel/setup.bash
+```
+
+### 3. Launch the Simulation
+
+```bash
+roslaunch bug_robot_description bug_world.launch
+```
+
+### 4. Run Bug 0
+
+In a new terminal, source the workspace and launch the supporting navigation nodes:
+
+```bash
+source devel/setup.bash
+roslaunch bug_robot_algorithms bug0_pre.launch
+```
+
+In another terminal:
+
+```bash
+source devel/setup.bash
+rosrun bug_robot_algorithms bug0_algorithm.py
+```
+
+### 5. Run Bug 1
+
+Stop the Bug 0 algorithm and its supporting nodes before running Bug 1.
+
+```bash
+source devel/setup.bash
+roslaunch bug_robot_algorithms bug1_pre.launch
+```
+
+In another terminal:
+
+```bash
+source devel/setup.bash
+rosrun bug_robot_algorithms bug1_algorithm.py
+```
+
+### Default Navigation Parameters
+
+| Parameter | X | Y |
+|---|---:|---:|
+| Initial Position | -2 | 1 |
+| Goal Position | 2 | -2 |
+
+Run all workspace commands from the repository directory.
+
+**Note:** This project uses the legacy ROS Noetic environment. The execution instructions are based on the original source and launch files and have not been re-tested.
