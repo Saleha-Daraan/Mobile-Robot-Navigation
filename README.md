@@ -1,44 +1,40 @@
-# Mobile Robot Navigation
-
-Autonomous mobile robot navigation and obstacle avoidance using Bug 0 and Bug 1 algorithms, implemented in ROS and simulated in Gazebo.
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![ROS Noetic](https://img.shields.io/badge/ROS_Noetic-22314E?style=flat-square&logo=ros&logoColor=white)
-![Gazebo](https://img.shields.io/badge/Gazebo-F58113?style=flat-square&logo=gazebo&logoColor=white)
-![URDF](https://img.shields.io/badge/URDF-7454C6?style=flat-square)
-![LiDAR](https://img.shields.io/badge/LiDAR-00B8A9?style=flat-square)
-![Developed](https://img.shields.io/badge/Developed-2023-7454C6?style=flat-square)
-
-## Project Objectives
-
-- Explore autonomous mobile robot navigation.
-- Implement Bug 0 and Bug 1 navigation algorithms.
-- Detect and avoid obstacles using LiDAR.
-- Navigate toward predefined goal positions.
-- Simulate robot behavior in ROS and Gazebo.
-
 ## Navigation Algorithms
+
+Bug algorithms are sensor-based motion planning
+algorithms that enable a mobile robot to navigate
+from a start position to a goal position in an
+environment with unknown obstacles.
 
 ### Bug 0
 
-A reactive navigation algorithm that moves the robot
-toward the goal, follows obstacle boundaries when
-necessary, and resumes goal-directed movement
-when the path becomes clear.
+- Moves directly toward the goal.
+- Follows the obstacle boundary when an obstacle
+  is encountered.
+- Leaves the boundary when it can move toward
+  the goal again.
+- Does not require memory or distance-to-goal
+  information.
+- Does not guarantee reaching the goal even
+  when a valid path exists.
 
 ### Bug 1
 
-A navigation algorithm that follows the entire
-boundary of an encountered obstacle to identify
-the closest point to the goal before resuming
-goal-directed movement.
+- Moves directly toward the goal until encountering
+  an obstacle at the hit point.
+- Traverses the entire obstacle boundary.
+- Identifies the boundary point closest to the
+  goal as the leave point.
+- Returns to the leave point and resumes
+  movement toward the goal.
+- Requires memory to store navigation information.
 
 ### Algorithm Comparison
 
 | Feature | Bug 0 | Bug 1 |
 |---|---|---|
-| Navigation Type | Reactive | Reactive |
-| Obstacle Handling | Partial boundary following | Full boundary traversal |
-| Departure Strategy | Clear direction toward goal | Closest boundary point to goal |
-| Implementation Complexity | Lower | Higher |
-| Memory Requirement | Lower | Higher |
+| Memory | Not required | Required |
+| Distance to Goal | Not used | Used |
+| Boundary Traversal | Partial | Full |
+| Leave Point | Based on goal direction | Closest boundary point to goal |
+| Path Finding | Not guaranteed | Guaranteed under theoretical assumptions |
+| Shortest Path | Not guaranteed | Not guaranteed |
