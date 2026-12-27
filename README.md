@@ -1,5 +1,8 @@
 # Mobile-Robot-Navigation
-# Mobile Robot Navigation
+
+<p align="center">
+  <img src="./banner.png" width="100%" alt="Mobile Robot Navigation">
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
