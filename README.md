@@ -1,4 +1,5 @@
-# Mobile-Robot-Navigation
+# Mobile Robot Navigation
+
 Autonomous mobile robot navigation and obstacle avoidance using Bug 0 and Bug 1 algorithms, implemented in ROS and simulated in Gazebo.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -7,3 +8,11 @@ Autonomous mobile robot navigation and obstacle avoidance using Bug 0 and Bug 1 
 ![URDF](https://img.shields.io/badge/URDF-7454C6?style=flat-square)
 ![LiDAR](https://img.shields.io/badge/LiDAR-00B8A9?style=flat-square)
 ![Developed](https://img.shields.io/badge/Developed-2023-7454C6?style=flat-square)
+
+## Project Objectives
+
+- Explore autonomous mobile robot navigation.
+- Implement Bug 0 and Bug 1 navigation algorithms.
+- Detect and avoid obstacles using LiDAR.
+- Navigate toward predefined goal positions.
+- Simulate robot behavior in ROS and Gazebo.
