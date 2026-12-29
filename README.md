@@ -124,4 +124,3 @@ rosrun bug_robot_algorithms bug1_algorithm.py
 
 Run all workspace commands from the repository directory.
 
-**Note:** This project uses the legacy ROS Noetic environment. The execution instructions are based on the original source and launch files and have not been re-tested.
